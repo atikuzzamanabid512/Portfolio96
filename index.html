@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth fx">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MD. Atikuzzaman | Portfolio</title>
+    <meta name="description" content="Portfolio of MD. Atikuzzaman Abid — CSE student at AIUB and aspiring software engineer.">
+    <script>document.documentElement.classList.add('js');</script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script>
+        tailwind.config = { theme: { extend: { fontFamily: { sans: ['Poppins', 'ui-sans-serif', 'system-ui', 'sans-serif'] } } } };
+    </script>
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        section { scroll-margin-top: 96px; }
+        .glass { background: rgba(255,255,255,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.6); }
+
+        .gradient-text { background: linear-gradient(90deg, #6366f1, #ec4899, #f59e0b, #6366f1); background-size: 300% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 8s linear infinite; }
+        @keyframes shine { to { background-position: 300% center; } }
+
+        .blob { position: absolute; border-radius: 9999px; filter: blur(70px); opacity: .55; animation: blob 16s ease-in-out infinite; pointer-events: none; }
+        @keyframes blob { 0%, 100% { transform: translate(0, 0) scale(1); } 33% { transform: translate(50px, -60px) scale(1.12); } 66% { transform: translate(-40px, 35px) scale(.92); } }
+
+        .ring-spin { background: conic-gradient(from 0deg, #6366f1, #ec4899, #f59e0b, #10b981, #06b6d4, #6366f1); animation: spin 9s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .float { animation: float 5s ease-in-out infinite; }
+        .float-delay { animation-delay: -2.5s; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+
+        .cursor { display: inline-block; width: 3px; margin-left: 4px; background: #ec4899; animation: blink 1s step-end infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        html.js .reveal { opacity: 0; transform: translateY(40px) scale(.98); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+        html.js .reveal.from-left { transform: translateX(-50px); }
+        html.js .reveal.from-right { transform: translateX(50px); }
+        html.js .reveal.show { opacity: 1; transform: none; }
+        .d1 { transition-delay: .1s !important; } .d2 { transition-delay: .2s !important; }
+        .d3 { transition-delay: .3s !important; } .d4 { transition-delay: .4s !important; }
+
+        .modal { opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s ease; }
+        .modal.open { opacity: 1; visibility: visible; }
+        .modal .modal-content { transform: scale(.8) translateY(30px); opacity: 0; transition: transform .45s cubic-bezier(.34,1.56,.64,1), opacity .35s ease; }
+        .modal.open .modal-content { transform: none; opacity: 1; }
+        .pop { animation: pop .45s cubic-bezier(.34,1.56,.64,1); }
+        @keyframes pop { from { transform: scale(.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        #toast { transform: translate(-50%, 140%); transition: transform .5s cubic-bezier(.34,1.56,.64,1); }
+        #toast.show { transform: translate(-50%, 0); }
+
+        #mobile-menu { max-height: 0; opacity: 0; transition: max-height .45s ease, opacity .35s ease; }
+        #mobile-menu.open { max-height: 420px; opacity: 1; }
+
+        .nav-link { position: relative; }
+        .nav-link::after { content: ''; position: absolute; left: 50%; bottom: -6px; width: 0; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #6366f1, #ec4899); transition: all .3s ease; transform: translateX(-50%); }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+        .nav-link.active { color: #6366f1; }
+
+        .shine { position: relative; overflow: hidden; }
+        .shine::before { content: ''; position: absolute; top: 0; left: -75%; width: 50%; height: 100%; background: linear-gradient(120deg, transparent, rgba(255,255,255,.55), transparent); transform: skewX(-20deg); transition: left .7s ease; z-index: 1; pointer-events: none; }
+        .shine:hover::before { left: 125%; }
+
+        .pulse-dot::after { content: ''; position: absolute; inset: -6px; border-radius: 9999px; border: 2px solid currentColor; animation: pulse 2s ease-out infinite; }
+        @keyframes pulse { from { transform: scale(.7); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+
+        /* ===== 2027 FUTURISTIC THEME (toggle with the moon/sun button) ===== */
+        #bg-grid { display: none; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+            background: radial-gradient(ellipse at 15% 0%, rgba(99,102,241,.28), transparent 55%), radial-gradient(ellipse at 95% 30%, rgba(236,72,153,.18), transparent 50%), radial-gradient(ellipse at 50% 100%, rgba(6,182,212,.2), transparent 55%),
+            linear-gradient(rgba(148,163,184,.06) 1px, transparent 1px) 0 0/48px 48px, linear-gradient(90deg, rgba(148,163,184,.06) 1px, transparent 1px) 0 0/48px 48px; }
+        #glow { display: none; position: fixed; left: 50%; top: 50%; width: 420px; height: 420px; border-radius: 50%; pointer-events: none; z-index: 1; transform: translate(-50%,-50%); background: radial-gradient(circle, rgba(34,211,238,.13), transparent 65%); }
+        .proj-card { background: rgba(255,255,255,.9); border: 1px solid #e2e8f0; box-shadow: 0 10px 30px rgba(15,23,42,.08); }
+        .proj-add { border-style: dashed; align-items: center; justify-content: center; text-align: center; }
+        html.fx #bg-grid, html.fx #glow { display: block; }
+        html.fx body { background: #05060f; color: #b6c0d4; font-family: 'Space Grotesk','Poppins',sans-serif; }
+        html.fx section { background: transparent !important; }
+        html.fx .blob { opacity: .22; }
+        html.fx h1, html.fx h2, html.fx #site-title { font-family: 'Orbitron','Poppins',sans-serif; letter-spacing: .02em; }
+        html.fx h1 { font-size: clamp(1.9rem, 5vw, 3.3rem) !important; }
+        html.fx h2 { font-size: clamp(1.5rem, 3.4vw, 2.3rem) !important; }
+        html.fx .glass { background: rgba(8,12,30,.9); border-color: rgba(129,140,248,.3); box-shadow: 0 0 30px rgba(99,102,241,.15); }
+        html.fx .gradient-text { background-image: linear-gradient(90deg,#22d3ee,#818cf8,#f472b6,#22d3ee); background-size: 300% auto; }
+        html.fx .bg-white:not(section), html.fx .proj-card { background: rgba(12,16,38,.7) !important; border-color: rgba(129,140,248,.28) !important; box-shadow: 0 0 0 rgba(0,0,0,0); backdrop-filter: blur(10px); }
+        html.fx .bg-white:not(section):hover, html.fx .proj-card:hover { box-shadow: 0 0 35px rgba(34,211,238,.28) !important; border-color: rgba(34,211,238,.55) !important; }
+        html.fx .text-slate-900, html.fx .text-slate-800 { color: #f1f5f9 !important; }
+        html.fx .text-slate-700, html.fx .text-slate-600, html.fx .text-slate-500 { color: #aab4c8 !important; }
+        html.fx .text-indigo-600, html.fx .text-indigo-700 { color: #a5b4fc !important; }
+        html.fx .text-pink-600, html.fx .text-pink-700 { color: #f9a8d4 !important; }
+        html.fx .text-amber-600, html.fx .text-amber-700 { color: #fcd34d !important; }
+        html.fx .text-emerald-600, html.fx .text-emerald-700 { color: #6ee7b7 !important; }
+        html.fx .text-cyan-600, html.fx .text-cyan-700 { color: #67e8f9 !important; }
+        html.fx .text-purple-600, html.fx .text-purple-700 { color: #d8b4fe !important; }
+        html.fx .bg-indigo-50 { background: rgba(99,102,241,.16) !important; } html.fx .bg-indigo-100 { background: rgba(99,102,241,.26) !important; } html.fx .border-indigo-100, html.fx .border-indigo-200 { border-color: rgba(99,102,241,.45) !important; }
+        html.fx .bg-pink-50 { background: rgba(236,72,153,.16) !important; } html.fx .bg-pink-100 { background: rgba(236,72,153,.26) !important; } html.fx .border-pink-100, html.fx .border-pink-200 { border-color: rgba(236,72,153,.45) !important; }
+        html.fx .bg-amber-50 { background: rgba(245,158,11,.16) !important; } html.fx .bg-amber-100 { background: rgba(245,158,11,.26) !important; } html.fx .border-amber-100, html.fx .border-amber-200 { border-color: rgba(245,158,11,.45) !important; }
+        html.fx .bg-emerald-50 { background: rgba(16,185,129,.16) !important; } html.fx .bg-emerald-100 { background: rgba(16,185,129,.26) !important; } html.fx .border-emerald-100, html.fx .border-emerald-200 { border-color: rgba(16,185,129,.45) !important; }
+        html.fx .bg-cyan-50 { background: rgba(6,182,212,.16) !important; } html.fx .bg-cyan-100 { background: rgba(6,182,212,.26) !important; } html.fx .border-cyan-100, html.fx .border-cyan-200 { border-color: rgba(6,182,212,.45) !important; }
+        html.fx .bg-purple-50 { background: rgba(168,85,247,.16) !important; } html.fx .bg-purple-100 { background: rgba(168,85,247,.26) !important; } html.fx .border-purple-100, html.fx .border-purple-200 { border-color: rgba(168,85,247,.45) !important; }
+        html.fx .bg-rose-50 { background: rgba(244,63,94,.16) !important; } html.fx .bg-rose-100 { background: rgba(244,63,94,.26) !important; } html.fx .border-rose-100, html.fx .border-rose-200 { border-color: rgba(244,63,94,.45) !important; }
+        html.fx .bg-slate-100 { background: rgba(148,163,184,.15) !important; }
+        /* About cards: colourful, readable */
+        html.fx #about-grid > div:first-child { background: linear-gradient(135deg, rgba(99,102,241,.45), rgba(168,85,247,.3)) !important; border-color: rgba(129,140,248,.65) !important; }
+        html.fx #about-grid > div:last-child { background: linear-gradient(135deg, rgba(236,72,153,.4), rgba(245,158,11,.28)) !important; border-color: rgba(244,114,182,.6) !important; }
+        html.fx #about-grid h3 { color: #fff !important; }
+        html.fx #about-grid p { color: #f1f5f9 !important; }
+        html.fx #about-grid .bg-white\/70 { background: rgba(2,6,23,.45) !important; }
+        html.fx #about-grid strong { color: #67e8f9 !important; }
+        /* Solid pop-up buttons (no see-through glass) */
+        .btn-pop { background: #fff; color: #4338ca; border: 2px solid #818cf8; box-shadow: 0 10px 25px rgba(99,102,241,.25); }
+        html.fx .btn-pop { background: linear-gradient(135deg,#0b1130,#1e1b4b) !important; color: #fff !important; border: 2px solid #22d3ee !important; box-shadow: 0 0 0 3px rgba(34,211,238,.14), 0 10px 30px rgba(34,211,238,.35) !important; }
+        html.fx .btn-pop:hover { box-shadow: 0 0 0 4px rgba(34,211,238,.25), 0 14px 38px rgba(34,211,238,.55) !important; }
+        html.fx .btn-pop-sm { background: #0b1130 !important; color: #e0e7ff !important; border-color: #22d3ee !important; }
+        html.fx #theme-btn, html.fx #menu-btn { background: #0b1130 !important; border: 1px solid rgba(34,211,238,.55); color: #67e8f9 !important; }
+        html.fx .bg-white\/10 { background: rgba(14,18,40,.78) !important; }
+        .nav-resume { background: linear-gradient(90deg,#22d3ee,#6366f1,#ec4899); color: #fff !important; padding: .45rem 1rem; border-radius: .75rem; font-weight: 600; box-shadow: 0 6px 20px rgba(99,102,241,.4); transition: transform .3s; }
+        .nav-resume:hover { transform: translateY(-2px); }
+        html.fx .border-slate-100, html.fx .border-slate-200 { border-color: rgba(129,140,248,.22) !important; }
+        html.fx .hover\:bg-indigo-50:hover { background: rgba(99,102,241,.25) !important; }
+        html.fx .nav-link.active { color: #67e8f9 !important; }
+        html.fx input, html.fx textarea { background: rgba(255,255,255,.05) !important; color: #e2e8f0 !important; border-color: rgba(148,163,184,.3) !important; }
+        html.fx ::selection { background: #22d3ee; color: #020617; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            html.js .reveal { opacity: 1; transform: none; }
+        }
+            #lightbox-img { transition: opacity .25s ease; image-rendering: auto; backface-visibility: hidden; }
+        .gallery-item img { backface-visibility: hidden; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-700 font-sans antialiased selection:bg-pink-200 selection:text-slate-900">
+
+    <div id="bg-grid"></div><div id="glow"></div>
+    <!-- Scroll progress bar -->
+    <div id="progress" class="fixed top-0 left-0 h-1 w-0 z-[70] bg-gradient-to-r from-indigo-500 via-pink-500 to-amber-400"></div>
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div id="nav-bar" class="mt-3 glass rounded-2xl shadow-lg shadow-indigo-500/10 transition-all duration-300">
+                <div class="flex justify-between items-center h-16 px-4 sm:px-6">
+                    <a href="#home" class="flex items-center gap-3 group">
+                        <span id="logo-letter" class="w-10 h-10 rounded-xl grid place-items-center text-white font-bold bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 shadow-md group-hover:rotate-12 transition duration-300">A</span>
+                        <span id="site-title" class="text-sm sm:text-lg font-extrabold gradient-text">Welcome to my World</span>
+                    </a>
+                    <div class="hidden md:flex space-x-5 text-sm items-center font-medium text-slate-600">
+                        <a href="#home" class="nav-link hover:text-indigo-600 transition">Home</a>
+                        <a href="#about" class="nav-link hover:text-indigo-600 transition">About</a>
+                        <a href="#education" class="nav-link hover:text-indigo-600 transition">Education</a>
+                        <a href="#skills" class="nav-link hover:text-indigo-600 transition">Skills</a>
+                        <a href="#projects" class="nav-link hover:text-indigo-600 transition">Projects</a>
+                        <a href="#more-info" class="nav-link hover:text-indigo-600 transition">More Info</a>
+                        <a href="MD_Atikuzzaman_CV.pdf" data-cv target="_blank" rel="noopener" class="nav-resume"><i class="fa-solid fa-file-lines mr-1"></i>Resume</a>
+                        <a href="#contact" class="nav-link hover:text-indigo-600 transition">Contact</a>
+                    </div>
+                    <div class="flex items-center gap-2"><button id="theme-btn" class="w-10 h-10 rounded-xl grid place-items-center text-indigo-600 bg-indigo-50 hover:bg-indigo-100 transition" aria-label="Toggle futuristic theme"><i class="fa-solid fa-sun"></i></button><button id="menu-btn" class="md:hidden w-10 h-10 rounded-xl grid place-items-center text-indigo-600 bg-indigo-50 hover:bg-indigo-100 transition" aria-label="Open menu" aria-expanded="false">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button></div>
+                </div>
+                <div id="mobile-menu" class="md:hidden overflow-hidden px-4">
+                    <div class="grid grid-cols-2 gap-2 pb-4 pt-1 font-medium">
+                        <a href="#home" class="m-link px-4 py-3 rounded-xl bg-indigo-50 text-indigo-700"><i class="fa-solid fa-house mr-2"></i>Home</a>
+                        <a href="#about" class="m-link px-4 py-3 rounded-xl bg-pink-50 text-pink-700"><i class="fa-solid fa-user mr-2"></i>About</a>
+                        <a href="#education" class="m-link px-4 py-3 rounded-xl bg-amber-50 text-amber-700"><i class="fa-solid fa-graduation-cap mr-2"></i>Education</a>
+                        <a href="#skills" class="m-link px-4 py-3 rounded-xl bg-emerald-50 text-emerald-700"><i class="fa-solid fa-code mr-2"></i>Skills</a>
+                        <a href="#projects" class="m-link px-4 py-3 rounded-xl bg-indigo-50 text-indigo-700"><i class="fa-solid fa-diagram-project mr-2"></i>Projects</a>
+                        <a href="#more-info" class="m-link px-4 py-3 rounded-xl bg-cyan-50 text-cyan-700"><i class="fa-solid fa-circle-info mr-2"></i>More Info</a>
+                        <a href="MD_Atikuzzaman_CV.pdf" data-cv target="_blank" rel="noopener" class="m-link px-4 py-3 rounded-xl bg-pink-50 text-pink-700"><i class="fa-solid fa-file-lines mr-2"></i>Resume</a>
+                        <a href="#contact" class="m-link px-4 py-3 rounded-xl bg-purple-50 text-purple-700"><i class="fa-solid fa-envelope mr-2"></i>Contact</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. Home Section -->
+    <section id="home" class="relative min-h-screen flex items-center overflow-hidden pt-28 pb-16 bg-gradient-to-br from-indigo-50 via-white to-pink-50">
+        <div class="blob w-72 h-72 bg-indigo-300 -top-10 -left-16"></div>
+        <div class="blob w-80 h-80 bg-pink-300 top-1/3 -right-20" style="animation-delay:-5s"></div>
+        <div class="blob w-64 h-64 bg-amber-200 bottom-0 left-1/3" style="animation-delay:-10s"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center w-full">
+            <div class="space-y-6 text-center md:text-left">
+                <span id="hero-status" class="reveal inline-flex items-center gap-2 px-4 py-2 rounded-full glass shadow-sm text-sm font-medium text-slate-600">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span><span class="status-text">Open to opportunities</span>
+                </span>
+                <p id="hero-greeting" class="reveal d1 text-lg text-slate-500 font-medium">👋 Hello, I&#39;m</p>
+                <h1 class="reveal d1 text-4xl sm:text-5xl md:text-6xl font-extrabold text-slate-900 leading-tight">
+                    <span id="hero-name" class="gradient-text">MD.Atikuzzaman</span>
+                </h1>
+                <p id="hero-degree" class="reveal d2 text-xl md:text-2xl text-indigo-600 font-semibold">B.Sc. in Computer Science &amp; Engineering (CSE)</p>
+                <p id="hero-typing" class="reveal d2 text-lg text-slate-600 h-8">
+                    <span id="typed" class="font-semibold text-pink-600"></span><span class="cursor h-6 align-middle"></span>
+                </p>
+                <div class="reveal d3 flex flex-wrap gap-4 justify-center md:justify-start">
+                    <a href="#contact" class="group inline-flex items-center gap-2 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white px-7 py-3.5 rounded-xl font-semibold shadow-lg shadow-pink-500/30 hover:shadow-xl hover:shadow-pink-500/40 hover:-translate-y-1 transition duration-300">
+                        <i class="fa-solid fa-paper-plane group-hover:translate-x-1 group-hover:-translate-y-1 transition"></i> <span id="btn-contact">Hire Me / Contact Me</span>
+                    </a>
+                    <a href="#projects" class="btn-pop inline-flex items-center gap-2 text-indigo-700 px-7 py-3.5 rounded-xl font-semibold border-2 !border-indigo-200 hover:!border-cyan-400 hover:-translate-y-1 transition duration-300"><i class="fa-solid fa-diagram-project"></i>View Projects</a>
+                    <a href="MD_Atikuzzaman_CV.pdf" data-cv download class="btn-pop inline-flex items-center gap-2 text-indigo-700 px-7 py-3.5 rounded-xl font-semibold border-2 !border-indigo-200 hover:!border-indigo-500 hover:-translate-y-1 transition duration-300">
+                        <i class="fa-solid fa-download"></i><span id="btn-cv">Download CV</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="reveal from-right flex justify-center">
+                <div class="relative">
+                    <div class="ring-spin absolute -inset-3 rounded-full blur-md opacity-70"></div>
+                    <div class="ring-spin absolute -inset-1.5 rounded-full"></div>
+                    <div class="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-[6px] border-white shadow-2xl bg-gradient-to-br from-indigo-400 to-pink-400">
+                        <img id="profile-img" src="img1.jpg" alt="Profile Picture" class="w-full h-full object-cover" onerror="this.style.display='none';document.getElementById('profile-initials').style.display='grid'">
+                        <div id="profile-initials" class="w-full h-full place-items-center text-white text-7xl font-extrabold" style="display:none">MA</div>
+                    </div>
+                    <div id="hero-badges">
+                        <div class="float -left-6 top-10 absolute glass rounded-2xl px-4 py-2 shadow-lg text-sm font-semibold text-indigo-600"><i class="fa-solid fa-code mr-1"></i> Developer</div>
+                        <div class="float -right-4 bottom-12 float-delay absolute glass rounded-2xl px-4 py-2 shadow-lg text-sm font-semibold text-pink-600"><i class="fa-solid fa-graduation-cap mr-1"></i> AIUB</div>
+                    </div>
+                    <div class="float absolute right-2 -top-2 w-12 h-12 rounded-2xl grid place-items-center text-white bg-gradient-to-br from-amber-400 to-orange-500 shadow-lg"><i class="fa-solid fa-lightbulb"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <a href="#about" class="hidden md:flex absolute bottom-6 left-1/2 -translate-x-1/2 flex-col items-center text-slate-400 hover:text-indigo-500 transition text-sm">
+            <span>Scroll</span><i class="fa-solid fa-chevron-down animate-bounce mt-1"></i>
+        </a>
+    </section>
+
+    <!-- 2. About Me Section -->
+    <section id="about" class="py-24 bg-white relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14 reveal">
+                <span data-tag="about" class="inline-block px-4 py-1.5 rounded-full bg-indigo-50 text-indigo-600 text-sm font-semibold mb-3">Get to know me</span>
+                <h2 data-h="about" class="text-3xl md:text-4xl font-extrabold text-slate-900">About <span class="gradient-text">Me</span></h2>
+            </div>
+            <div id="about-grid" class="grid md:grid-cols-2 gap-8">
+            <div class="reveal from-left shine p-8 rounded-3xl bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-100 hover:shadow-2xl hover:shadow-indigo-500/10 hover:-translate-y-1 transition duration-300 space-y-4">
+                <div class="w-12 h-12 rounded-2xl grid place-items-center text-white bg-gradient-to-br from-indigo-500 to-purple-500 shadow-lg"><i class="fa-solid fa-user-astronaut"></i></div>
+                <h3 class="text-xl font-bold text-slate-900">Personal Introduction &amp; Objective</h3>
+                <p class="text-slate-600 leading-relaxed">Hello! I am Atikuzzaman Abid, a Computer Science and Engineering student at the American International University-Bangladesh (AIUB). I am passionate about software development, web technologies, and problem-solving. I enjoy learning new technologies, building innovative projects, and continuously improving my technical skills. My goal is to develop solutions that are both efficient and user-friendly while growing as a professional software engineer.</p>
+                <p class="text-slate-600 leading-relaxed p-4 rounded-2xl bg-white/70 border-l-4 border-indigo-500"><strong class="text-indigo-700">Career Objective:</strong> To build a successful career as a Software Engineer by applying my technical knowledge, creativity, and problem-solving skills. I aim to contribute to innovative projects, continuously expand my expertise, and create technology-driven solutions that make a positive impact.</p>
+            </div>
+            <div class="reveal from-right shine p-8 rounded-3xl bg-gradient-to-br from-pink-50 to-amber-50 border border-pink-100 hover:shadow-2xl hover:shadow-pink-500/10 hover:-translate-y-1 transition duration-300 space-y-5">
+                <div class="w-12 h-12 rounded-2xl grid place-items-center text-white bg-gradient-to-br from-pink-500 to-orange-400 shadow-lg"><i class="fa-solid fa-heart"></i></div>
+                <h3 class="text-xl font-bold text-slate-900">Interests &amp; Personal Values</h3>
+                <div>
+                    <p class="font-semibold text-pink-700 mb-2">Interests</p>
+                    <div class="flex flex-wrap gap-2 text-sm">
+                        <span class="px-3 py-1.5 rounded-full bg-white shadow-sm hover:bg-pink-500 hover:text-white hover:-translate-y-0.5 transition cursor-default">Web Development</span>
+                    <span class="px-3 py-1.5 rounded-full bg-white shadow-sm hover:bg-pink-500 hover:text-white hover:-translate-y-0.5 transition cursor-default">Software Engineering</span>
+                    <span class="px-3 py-1.5 rounded-full bg-white shadow-sm hover:bg-pink-500 hover:text-white hover:-translate-y-0.5 transition cursor-default">Problem Solving</span>
+                    <span class="px-3 py-1.5 rounded-full bg-white shadow-sm hover:bg-pink-500 hover:text-white hover:-translate-y-0.5 transition cursor-default">Artificial Intelligence</span>
+                    <span class="px-3 py-1.5 rounded-full bg-white shadow-sm hover:bg-pink-500 hover:text-white hover:-translate-y-0.5 transition cursor-default">Database Management</span>
+                    <span class="px-3 py-1.5 rounded-full bg-white shadow-sm hover:bg-pink-500 hover:text-white hover:-translate-y-0.5 transition cursor-default">Open Source Development</span>
+                    <span class="px-3 py-1.5 rounded-full bg-white shadow-sm hover:bg-pink-500 hover:text-white hover:-translate-y-0.5 transition cursor-default">UI/UX Design</span>
+                    <span class="px-3 py-1.5 rounded-full bg-white shadow-sm hover:bg-pink-500 hover:text-white hover:-translate-y-0.5 transition cursor-default">Learning New Technologies</span>
+                    <span class="px-3 py-1.5 rounded-full bg-white shadow-sm hover:bg-pink-500 hover:text-white hover:-translate-y-0.5 transition cursor-default">Football</span>
+                    <span class="px-3 py-1.5 rounded-full bg-white shadow-sm hover:bg-pink-500 hover:text-white hover:-translate-y-0.5 transition cursor-default">Reading Technology Articles</span>
+                    </div>
+                </div>
+                <div>
+                    <p class="font-semibold text-amber-700 mb-2">Personal Values</p>
+                    <div class="flex flex-wrap gap-2 text-sm">
+                        <span class="px-3 py-1.5 rounded-full bg-white shadow-sm hover:bg-amber-500 hover:text-white hover:-translate-y-0.5 transition cursor-default">Integrity</span>
+                    <span class="px-3 py-1.5 rounded-full bg-white shadow-sm hover:bg-amber-500 hover:text-white hover:-translate-y-0.5 transition cursor-default">Continuous Learning</span>
+                    <span class="px-3 py-1.5 rounded-full bg-white shadow-sm hover:bg-amber-500 hover:text-white hover:-translate-y-0.5 transition cursor-default">Teamwork</span>
+                    <span class="px-3 py-1.5 rounded-full bg-white shadow-sm hover:bg-amber-500 hover:text-white hover:-translate-y-0.5 transition cursor-default">Responsibility</span>
+                    <span class="px-3 py-1.5 rounded-full bg-white shadow-sm hover:bg-amber-500 hover:text-white hover:-translate-y-0.5 transition cursor-default">Creativity</span>
+                    <span class="px-3 py-1.5 rounded-full bg-white shadow-sm hover:bg-amber-500 hover:text-white hover:-translate-y-0.5 transition cursor-default">Professionalism</span>
+                    <span class="px-3 py-1.5 rounded-full bg-white shadow-sm hover:bg-amber-500 hover:text-white hover:-translate-y-0.5 transition cursor-default">Adaptability</span>
+                    <span class="px-3 py-1.5 rounded-full bg-white shadow-sm hover:bg-amber-500 hover:text-white hover:-translate-y-0.5 transition cursor-default">Innovation</span>
+                    <span class="px-3 py-1.5 rounded-full bg-white shadow-sm hover:bg-amber-500 hover:text-white hover:-translate-y-0.5 transition cursor-default">Respect</span>
+                    <span class="px-3 py-1.5 rounded-full bg-white shadow-sm hover:bg-amber-500 hover:text-white hover:-translate-y-0.5 transition cursor-default">Excellence</span>
+                    <span class="px-3 py-1.5 rounded-full bg-white shadow-sm hover:bg-amber-500 hover:text-white hover:-translate-y-0.5 transition cursor-default">Time Management</span>
+                    <span class="px-3 py-1.5 rounded-full bg-white shadow-sm hover:bg-amber-500 hover:text-white hover:-translate-y-0.5 transition cursor-default">Dedication</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- 3. Education Section -->
+    <section id="education" class="py-24 bg-gradient-to-b from-slate-50 to-indigo-50/60 relative overflow-hidden">
+        <div class="blob w-72 h-72 bg-purple-200 top-20 -right-24"></div>
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14 reveal">
+                <span data-tag="education" class="inline-block px-4 py-1.5 rounded-full bg-amber-50 text-amber-600 text-sm font-semibold mb-3">My academic journey</span>
+                <h2 data-h="education" class="text-3xl md:text-4xl font-extrabold text-slate-900"><span class="gradient-text">Education</span></h2>
+            </div>
+            <div class="relative pl-10 md:pl-14">
+                <div class="absolute left-3 md:left-5 top-2 bottom-2 w-1 rounded-full bg-gradient-to-b from-indigo-500 via-pink-500 to-amber-400"></div>
+                <div id="edu-list" class="space-y-10">
+            <div class="reveal relative">
+                <span class="pulse-dot absolute -left-[37px] md:-left-[45px] top-6 w-5 h-5 rounded-full bg-indigo-500 text-indigo-500 border-4 border-white shadow"></span>
+                <div class="shine bg-white rounded-3xl p-6 md:p-8 shadow-lg border border-indigo-100 hover:shadow-2xl hover:shadow-indigo-500/20 hover:-translate-y-1 transition duration-300">
+                    <div class="flex flex-wrap items-start justify-between gap-3">
+                        <div class="flex-1 min-w-0">
+                            <span class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-semibold mb-2">2023 – Present</span>
+                            <h3 class="text-xl md:text-2xl font-bold text-slate-900">Bachelor of Science in Computer Science &amp; Engineering (BSc in CSE)</h3>
+                            <p class="text-indigo-600 font-medium mt-1"><i class="fa-solid fa-building-columns mr-2"></i>American International University-Bangladesh (AIUB)</p>
+                        </div>
+                        <div class="w-14 h-14 rounded-2xl grid place-items-center text-white text-xl bg-gradient-to-br from-indigo-500 to-violet-500 shadow-lg shrink-0"><i class="fa-solid fa-laptop-code"></i></div>
+                    </div>
+                    <div class="mt-5 grid grid-cols-2 md:grid-cols-4 gap-3 text-sm"><div class="p-3 rounded-2xl bg-indigo-50">
+                            <p class="text-slate-500">⏳ Duration</p>
+                            <p class="font-semibold text-slate-800 ">2023 – Present</p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-indigo-50">
+                            <p class="text-slate-500">📚 Current Semester</p>
+                            <p class="font-semibold text-slate-800 ">10th Semester</p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-indigo-50">
+                            <p class="text-slate-500">🎯 CGPA</p>
+                            <p class="font-semibold text-slate-800 blur-md select-none">Not publicly displayed</p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-indigo-50">
+                            <p class="text-slate-500">🎓 Status</p>
+                            <p class="font-semibold text-slate-800 ">Undergraduate Student</p>
+                        </div></div>
+                    <div class="mt-5">
+                        <h4 class="font-semibold text-slate-800 mb-3">Relevant Coursework</h4>
+                        <ul class="flex flex-wrap gap-2 text-sm">
+                            <li class="px-3 py-1.5 rounded-full border border-indigo-200 text-indigo-700 hover:bg-indigo-600 hover:text-white transition">🧱 Data Structures</li>
+                            <li class="px-3 py-1.5 rounded-full border border-indigo-200 text-indigo-700 hover:bg-indigo-600 hover:text-white transition">🧮 Algorithms</li>
+                            <li class="px-3 py-1.5 rounded-full border border-indigo-200 text-indigo-700 hover:bg-indigo-600 hover:text-white transition">🧩 Object-Oriented Programming</li>
+                            <li class="px-3 py-1.5 rounded-full border border-indigo-200 text-indigo-700 hover:bg-indigo-600 hover:text-white transition">🗄️ Database Management Systems</li>
+                            <li class="px-3 py-1.5 rounded-full border border-indigo-200 text-indigo-700 hover:bg-indigo-600 hover:text-white transition">🌐 Computer Networks</li>
+                            <li class="px-3 py-1.5 rounded-full border border-indigo-200 text-indigo-700 hover:bg-indigo-600 hover:text-white transition">🖥️ Operating Systems</li>
+                            <li class="px-3 py-1.5 rounded-full border border-indigo-200 text-indigo-700 hover:bg-indigo-600 hover:text-white transition">🛠️ Software Engineering</li>
+                            <li class="px-3 py-1.5 rounded-full border border-indigo-200 text-indigo-700 hover:bg-indigo-600 hover:text-white transition">🌍 Web Technologies</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal relative">
+                <span class="pulse-dot absolute -left-[37px] md:-left-[45px] top-6 w-5 h-5 rounded-full bg-pink-500 text-pink-500 border-4 border-white shadow"></span>
+                <div class="shine bg-white rounded-3xl p-6 md:p-8 shadow-lg border border-pink-100 hover:shadow-2xl hover:shadow-pink-500/20 hover:-translate-y-1 transition duration-300">
+                    <div class="flex flex-wrap items-start justify-between gap-3">
+                        <div class="flex-1 min-w-0">
+                            <span class="inline-block px-3 py-1 rounded-full bg-pink-100 text-pink-700 text-xs font-semibold mb-2">2022</span>
+                            <h3 class="text-xl md:text-2xl font-bold text-slate-900">Higher Secondary Certificate (HSC)</h3>
+                            <p class="text-pink-600 font-medium mt-1"><i class="fa-solid fa-building-columns mr-2"></i>Agricultural University College</p>
+                        </div>
+                        <div class="w-14 h-14 rounded-2xl grid place-items-center text-white text-xl bg-gradient-to-br from-pink-500 to-rose-500 shadow-lg shrink-0"><i class="fa-solid fa-flask"></i></div>
+                    </div>
+                    <div class="mt-5 grid grid-cols-2 md:grid-cols-4 gap-3 text-sm"><div class="p-3 rounded-2xl bg-pink-50">
+                            <p class="text-slate-500">🧪 Group</p>
+                            <p class="font-semibold text-slate-800 ">Science</p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-pink-50">
+                            <p class="text-slate-500">📅 Passing Year</p>
+                            <p class="font-semibold text-slate-800 ">2022</p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-pink-50">
+                            <p class="text-slate-500">🏫 Board</p>
+                            <p class="font-semibold text-slate-800 ">Mymensingh</p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-500 text-white"><p class="text-white/80">⭐ GPA</p><p class="font-bold">5.00</p></div></div>
+                </div>
+            </div>
+
+            <div class="reveal relative">
+                <span class="pulse-dot absolute -left-[37px] md:-left-[45px] top-6 w-5 h-5 rounded-full bg-amber-500 text-amber-500 border-4 border-white shadow"></span>
+                <div class="shine bg-white rounded-3xl p-6 md:p-8 shadow-lg border border-amber-100 hover:shadow-2xl hover:shadow-amber-500/20 hover:-translate-y-1 transition duration-300">
+                    <div class="flex flex-wrap items-start justify-between gap-3">
+                        <div class="flex-1 min-w-0">
+                            <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-700 text-xs font-semibold mb-2">2020</span>
+                            <h3 class="text-xl md:text-2xl font-bold text-slate-900">Secondary School Certificate (SSC)</h3>
+                            <p class="text-amber-600 font-medium mt-1"><i class="fa-solid fa-building-columns mr-2"></i>Sristy Central School &amp; College, Jamalpur</p>
+                        </div>
+                        <div class="w-14 h-14 rounded-2xl grid place-items-center text-white text-xl bg-gradient-to-br from-amber-400 to-orange-500 shadow-lg shrink-0"><i class="fa-solid fa-book-open"></i></div>
+                    </div>
+                    <div class="mt-5 grid grid-cols-2 md:grid-cols-4 gap-3 text-sm"><div class="p-3 rounded-2xl bg-amber-50">
+                            <p class="text-slate-500">🧪 Group</p>
+                            <p class="font-semibold text-slate-800 ">Science</p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-amber-50">
+                            <p class="text-slate-500">📅 Passing Year</p>
+                            <p class="font-semibold text-slate-800 ">2020</p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-amber-50">
+                            <p class="text-slate-500">🏫 Board</p>
+                            <p class="font-semibold text-slate-800 ">Mymensingh</p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white"><p class="text-white/80">⭐ GPA</p><p class="font-bold">5.00</p></div></div>
+                </div>
+            </div>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Technical Skills Section -->
+    <section id="skills" class="py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14 reveal">
+                <span data-tag="skills" class="inline-block px-4 py-1.5 rounded-full bg-emerald-50 text-emerald-600 text-sm font-semibold mb-3">What I work with</span>
+                <h2 data-h="skills" class="text-3xl md:text-4xl font-extrabold text-slate-900">Technical <span class="gradient-text">Skills</span></h2>
+            </div>
+            <div id="skills-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="reveal d1 group shine p-6 rounded-3xl bg-white border border-slate-100 shadow-lg hover:shadow-2xl hover:shadow-indigo-500/20 hover:-translate-y-2 transition duration-300">
+                <div class="w-14 h-14 rounded-2xl grid place-items-center text-white text-xl bg-gradient-to-br from-indigo-500 to-violet-500 shadow-lg mb-4 group-hover:rotate-6 group-hover:scale-110 transition"><i class="fa-solid fa-code"></i></div>
+                <h3 class="font-bold text-lg mb-4 text-slate-900">Programming</h3>
+                <ul class="flex flex-wrap gap-2 text-sm font-medium">
+                    <li class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700">💻 C</li>
+                    <li class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700">⚙️ C++</li>
+                    <li class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700">☕ Java</li>
+                    <li class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700">🐍 Python</li>
+                </ul>
+            </div>
+
+            <div class="reveal d2 group shine p-6 rounded-3xl bg-white border border-slate-100 shadow-lg hover:shadow-2xl hover:shadow-pink-500/20 hover:-translate-y-2 transition duration-300">
+                <div class="w-14 h-14 rounded-2xl grid place-items-center text-white text-xl bg-gradient-to-br from-pink-500 to-rose-500 shadow-lg mb-4 group-hover:rotate-6 group-hover:scale-110 transition"><i class="fa-solid fa-laptop-code"></i></div>
+                <h3 class="font-bold text-lg mb-4 text-slate-900">Web Dev</h3>
+                <ul class="flex flex-wrap gap-2 text-sm font-medium">
+                    <li class="px-3 py-1.5 rounded-lg bg-pink-50 text-pink-700"><i class="fa-brands fa-html5 mr-1"></i>HTML5</li>
+                    <li class="px-3 py-1.5 rounded-lg bg-pink-50 text-pink-700"><i class="fa-brands fa-css3-alt mr-1"></i>CSS3</li>
+                    <li class="px-3 py-1.5 rounded-lg bg-pink-50 text-pink-700"><i class="fa-brands fa-js mr-1"></i>JavaScript</li>
+                </ul>
+            </div>
+
+            <div class="reveal d3 group shine p-6 rounded-3xl bg-white border border-slate-100 shadow-lg hover:shadow-2xl hover:shadow-emerald-500/20 hover:-translate-y-2 transition duration-300">
+                <div class="w-14 h-14 rounded-2xl grid place-items-center text-white text-xl bg-gradient-to-br from-emerald-500 to-teal-500 shadow-lg mb-4 group-hover:rotate-6 group-hover:scale-110 transition"><i class="fa-solid fa-database"></i></div>
+                <h3 class="font-bold text-lg mb-4 text-slate-900">Database</h3>
+                <ul class="flex flex-wrap gap-2 text-sm font-medium">
+                    <li class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700">🐬 MySQL</li>
+                </ul>
+            </div>
+
+            <div class="reveal d4 group shine p-6 rounded-3xl bg-white border border-slate-100 shadow-lg hover:shadow-2xl hover:shadow-amber-500/20 hover:-translate-y-2 transition duration-300">
+                <div class="w-14 h-14 rounded-2xl grid place-items-center text-white text-xl bg-gradient-to-br from-amber-400 to-orange-500 shadow-lg mb-4 group-hover:rotate-6 group-hover:scale-110 transition"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                <h3 class="font-bold text-lg mb-4 text-slate-900">Tools</h3>
+                <ul class="flex flex-wrap gap-2 text-sm font-medium">
+                    <li class="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-700"><i class="fa-brands fa-git-alt mr-1"></i>Git</li>
+                    <li class="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-700"><i class="fa-brands fa-github mr-1"></i>GitHub</li>
+                    <li class="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-700">🧑‍💻 VS Code</li>
+                    <li class="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-700"><i class="fa-brands fa-figma mr-1"></i>Figma</li>
+                </ul>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14 reveal">
+                <span data-tag="projects" class="inline-block px-4 py-1.5 rounded-full bg-indigo-50 text-indigo-600 text-sm font-semibold mb-3">What I have built</span>
+                <h2 data-h="projects" class="text-3xl md:text-4xl font-extrabold text-slate-900"><span class="gradient-text">Projects</span></h2>
+            </div>
+            <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="proj-card proj-add reveal rounded-3xl p-8 flex flex-col gap-3 min-h-[200px]">
+                <span class="w-12 h-12 rounded-full grid place-items-center text-white bg-gradient-to-br from-cyan-500 to-pink-500"><i class="fa-solid fa-plus"></i></span>
+                <h3 class="text-lg font-bold text-slate-900">Projects coming soon</h3>
+                <p class="text-slate-600 text-sm">New projects will appear here.</p>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- More Info Section -->
+    <section id="more-info" class="py-24 bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600 relative overflow-hidden">
+        <div class="blob w-80 h-80 bg-white/20 -top-20 -left-20"></div>
+        <div class="blob w-72 h-72 bg-amber-300/30 bottom-0 right-0" style="animation-delay:-6s"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal">
+                <span data-tag="moreInfo" class="inline-block px-4 py-1.5 rounded-full bg-white/15 text-white text-sm font-semibold mb-3">A little more</span>
+                <h2 data-h="moreInfo" class="text-3xl md:text-4xl font-extrabold text-white">More Info</h2>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="reveal from-left bg-white/10 backdrop-blur-md p-7 rounded-3xl border border-white/20 text-white hover:bg-white/15 hover:-translate-y-1 transition duration-300">
+                    <h3 class="text-xl font-bold mb-5 flex items-center"><span class="w-10 h-10 rounded-xl grid place-items-center bg-white text-indigo-600 mr-3"><i class="fa-solid fa-language"></i></span>Languages</h3>
+                    <ul id="languages-list" class="space-y-4"><li class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-white/10"><strong>🇧🇩 Bengali</strong><span class="px-3 py-1 rounded-full bg-emerald-400 text-emerald-950 text-xs font-semibold text-right">Native</span></li>
+                    <li class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-white/10"><strong>🇬🇧 English</strong><span class="px-3 py-1 rounded-full bg-amber-300 text-amber-950 text-xs font-semibold text-right">Professional Working Proficiency</span></li></ul>
+                </div>
+                <div class="reveal bg-white/10 backdrop-blur-md p-7 rounded-3xl border border-white/20 text-white hover:bg-white/15 hover:-translate-y-1 transition duration-300">
+                    <h3 class="text-xl font-bold mb-5 flex items-center"><span class="w-10 h-10 rounded-xl grid place-items-center bg-white text-emerald-600 mr-3"><i class="fa-solid fa-id-card"></i></span>Quick Facts</h3>
+                    <ul id="facts-list" class="space-y-3"><li class="flex items-center gap-3 p-3 rounded-2xl bg-white/10"><span class="w-9 h-9 rounded-xl grid place-items-center text-white bg-gradient-to-br from-indigo-500 to-violet-500"><i class="fa-solid fa-building-columns"></i></span><div><p class="text-xs text-white/70">🏛️ University</p><p class="font-semibold">AIUB</p></div></li>
+                    <li class="flex items-center gap-3 p-3 rounded-2xl bg-white/10"><span class="w-9 h-9 rounded-xl grid place-items-center text-white bg-gradient-to-br from-pink-500 to-rose-500"><i class="fa-solid fa-layer-group"></i></span><div><p class="text-xs text-white/70">📘 Semester</p><p class="font-semibold">10th Semester</p></div></li>
+                    <li class="flex items-center gap-3 p-3 rounded-2xl bg-white/10"><span class="w-9 h-9 rounded-xl grid place-items-center text-white bg-gradient-to-br from-emerald-500 to-teal-500"><i class="fa-solid fa-location-dot"></i></span><div><p class="text-xs text-white/70">📍 Location</p><p class="font-semibold">Khilkhet, Dhaka</p></div></li>
+                    <li class="flex items-center gap-3 p-3 rounded-2xl bg-white/10"><span class="w-9 h-9 rounded-xl grid place-items-center text-white bg-gradient-to-br from-amber-400 to-orange-500"><i class="fa-solid fa-bolt"></i></span><div><p class="text-xs text-white/70">✅ Status</p><p class="font-semibold">Open to opportunities</p></div></li></ul>
+                </div>
+                <div class="reveal from-right bg-white/10 backdrop-blur-md p-7 rounded-3xl border border-white/20 text-white hover:bg-white/15 hover:-translate-y-1 transition duration-300">
+                    <h3 class="text-xl font-bold mb-5 flex items-center"><span class="w-10 h-10 rounded-xl grid place-items-center bg-white text-pink-600 mr-3"><i class="fa-solid fa-bullseye"></i></span>Focus Areas</h3>
+                    <div id="focus-list" class="flex flex-wrap gap-2"><span class="px-4 py-2 rounded-full text-sm font-semibold bg-gradient-to-r from-indigo-500 to-violet-500 text-white shadow-md hover:scale-105 transition">🌐 Web Development</span>
+                    <span class="px-4 py-2 rounded-full text-sm font-semibold bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-md hover:scale-105 transition">🤖 Artificial Intelligence</span>
+                    <span class="px-4 py-2 rounded-full text-sm font-semibold bg-gradient-to-r from-amber-400 to-orange-500 text-white shadow-md hover:scale-105 transition">🎨 UI/UX Design</span>
+                    <span class="px-4 py-2 rounded-full text-sm font-semibold bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md hover:scale-105 transition">🔓 Open Source</span>
+                    <span class="px-4 py-2 rounded-full text-sm font-semibold bg-gradient-to-r from-cyan-500 to-sky-500 text-white shadow-md hover:scale-105 transition">🗃️ Database Systems</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-24 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14 reveal">
+                <span data-tag="gallery" class="inline-block px-4 py-1.5 rounded-full bg-purple-50 text-purple-600 text-sm font-semibold mb-3">Moments</span>
+                <h2 data-h="gallery" class="text-3xl md:text-4xl font-extrabold text-slate-900"><span class="gradient-text">Gallery</span></h2>
+            </div>
+            <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+            <div class="gallery-item reveal d1 group relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-200 to-pink-200 aspect-square cursor-pointer shadow-lg hover:shadow-2xl  transition duration-300" data-index="0" data-caption="">
+                <img src="img3.jpeg" alt="Gallery image 1" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" onerror="this.style.opacity=0">
+                <div class="absolute inset-0 bg-gradient-to-t from-indigo-900/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex flex-col items-center justify-end gap-2 pb-5 px-3 text-center">
+                    
+                    <span class="w-12 h-12 rounded-full bg-white text-indigo-600 grid place-items-center translate-y-4 group-hover:translate-y-0 transition duration-300"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                </div>
+            </div>
+            <div class="gallery-item reveal d2 group relative overflow-hidden rounded-3xl bg-gradient-to-br from-pink-200 to-amber-200 aspect-square cursor-pointer shadow-lg hover:shadow-2xl  transition duration-300" data-index="1" data-caption="">
+                <img src="img2.png" alt="Gallery image 2" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" onerror="this.style.opacity=0">
+                <div class="absolute inset-0 bg-gradient-to-t from-pink-900/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex flex-col items-center justify-end gap-2 pb-5 px-3 text-center">
+                    
+                    <span class="w-12 h-12 rounded-full bg-white text-pink-600 grid place-items-center translate-y-4 group-hover:translate-y-0 transition duration-300"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                </div>
+            </div>
+            <div class="gallery-item reveal d3 group relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-200 to-cyan-200 aspect-square cursor-pointer shadow-lg hover:shadow-2xl  transition duration-300" data-index="2" data-caption="">
+                <img src="img4.jpg" alt="Gallery image 3" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" onerror="this.style.opacity=0">
+                <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex flex-col items-center justify-end gap-2 pb-5 px-3 text-center">
+                    
+                    <span class="w-12 h-12 rounded-full bg-white text-emerald-600 grid place-items-center translate-y-4 group-hover:translate-y-0 transition duration-300"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- Image Lightbox -->
+    <div id="lightbox" class="modal fixed inset-0 bg-slate-950/90 z-[100] flex items-center justify-center p-4 backdrop-blur-md" aria-hidden="true">
+        <button id="lb-close" class="absolute top-5 right-5 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 hover:rotate-90 text-white text-2xl grid place-items-center transition duration-300 z-[110]" aria-label="Close image"><i class="fa-solid fa-xmark"></i></button>
+        <button id="lb-prev" class="absolute left-3 md:left-8 w-12 h-12 rounded-full bg-white/10 hover:bg-white/25 hover:scale-110 text-white text-xl grid place-items-center transition z-[110]" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button>
+        <button id="lb-next" class="absolute right-3 md:right-8 w-12 h-12 rounded-full bg-white/10 hover:bg-white/25 hover:scale-110 text-white text-xl grid place-items-center transition z-[110]" aria-label="Next image"><i class="fa-solid fa-chevron-right"></i></button>
+        <div class="modal-content flex flex-col items-center gap-3">
+            <img id="lightbox-img" src="" alt="Enlarged view" class="max-w-[85vw] max-h-[78vh] rounded-2xl shadow-2xl ring-4 ring-white/20">
+            <p id="lightbox-caption" class="text-white/90 text-center max-w-xl"></p>
+            <span id="lightbox-counter" class="px-4 py-1.5 rounded-full bg-white/10 text-white text-sm"></span>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-gradient-to-br from-slate-50 via-indigo-50 to-pink-50 relative overflow-hidden">
+        <div class="blob w-72 h-72 bg-indigo-200 -bottom-20 -left-20"></div>
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14 reveal">
+                <span data-tag="contact" class="inline-block px-4 py-1.5 rounded-full bg-indigo-50 text-indigo-600 text-sm font-semibold mb-3">Let&#39;s talk</span>
+                <h2 data-h="contact" class="text-3xl md:text-4xl font-extrabold text-slate-900">Contact <span class="gradient-text">Me</span></h2>
+                <p class="text-slate-500 mt-3">Tap a card to copy, or use the buttons to reach me directly.</p>
+            </div>
+            <div class="reveal glass p-6 md:p-10 rounded-3xl shadow-2xl shadow-indigo-500/10 grid md:grid-cols-2 gap-8">
+                <div class="space-y-4">
+                    <h3 class="text-xl font-bold text-slate-900">Get In Touch</h3>
+                    <div id="contact-cards" class="space-y-4">
+                    <button type="button" data-copy="atikuzzamanabid512@gmail.com" data-msg="Email copied!" class="w-full text-left flex items-center gap-4 p-4 rounded-2xl bg-white hover:bg-indigo-50 hover:-translate-y-0.5 hover:shadow-lg transition group">
+                        <span class="w-12 h-12 rounded-xl grid place-items-center text-white bg-gradient-to-br from-indigo-500 to-purple-500 shrink-0 group-hover:scale-110 transition"><i class="fa-solid fa-envelope"></i></span>
+                        <span class="min-w-0"><span class="block text-xs text-slate-400">Email</span><span class="block text-slate-700 font-medium break-all">atikuzzamanabid512@gmail.com</span></span>
+                        <i class="fa-regular fa-copy ml-auto text-slate-300 group-hover:text-indigo-500 transition"></i>
+                    </button>
+                    <button type="button" data-copy="01316254400" data-msg="Phone number copied!" class="w-full text-left flex items-center gap-4 p-4 rounded-2xl bg-white hover:bg-pink-50 hover:-translate-y-0.5 hover:shadow-lg transition group">
+                        <span class="w-12 h-12 rounded-xl grid place-items-center text-white bg-gradient-to-br from-pink-500 to-rose-500 shrink-0 group-hover:scale-110 transition"><i class="fa-solid fa-phone"></i></span>
+                        <span><span class="block text-xs text-slate-400">Phone</span><span class="block text-slate-700 font-medium">01316254400</span></span>
+                        <i class="fa-regular fa-copy ml-auto text-slate-300 group-hover:text-pink-500 transition"></i>
+                    </button>
+                    <div class="flex items-center gap-4 p-4 rounded-2xl bg-white">
+                        <span class="w-12 h-12 rounded-xl grid place-items-center text-white bg-gradient-to-br from-amber-400 to-orange-500 shrink-0"><i class="fa-solid fa-location-dot"></i></span>
+                        <span><span class="block text-xs text-slate-400">Location</span><span class="block text-slate-700 font-medium">Khilkhet, Dhaka, Bangladesh</span></span>
+                    </div>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <h3 class="text-xl font-bold text-slate-900">Social Connections</h3>
+                    <div id="social-grid" class="grid grid-cols-2 gap-3"><a href="https://github.com/atikuzzamanabid512" target="_blank" rel="noopener" class="flex flex-col items-center gap-2 p-5 bg-white rounded-2xl hover:bg-gradient-to-br hover:from-indigo-600 hover:to-pink-600 hover:text-white hover:-translate-y-1 hover:shadow-xl transition duration-300 text-slate-700 group">
+                            <i class="fa-brands fa-github text-3xl group-hover:scale-110 transition"></i> <span class="font-medium">GitHub</span>
+                        </a>
+                        <a href="https://www.facebook.com/share/1CtMJNQav5/" target="_blank" rel="noopener" class="flex flex-col items-center gap-2 p-5 bg-white rounded-2xl hover:bg-gradient-to-br hover:from-indigo-600 hover:to-pink-600 hover:text-white hover:-translate-y-1 hover:shadow-xl transition duration-300 text-slate-700 group">
+                            <i class="fa-brands fa-facebook text-3xl group-hover:scale-110 transition"></i> <span class="font-medium">Facebook</span>
+                        </a></div>
+                    <div class="grid grid-cols-2 gap-3 pt-2">
+                        <a id="btn-mail" href="mailto:atikuzzamanabid512@gmail.com" class="flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-4 py-3 rounded-xl font-semibold shadow-lg shadow-indigo-500/30 hover:-translate-y-0.5 hover:shadow-xl transition">
+                            <i class="fa-solid fa-paper-plane"></i>Send Email
+                        </a>
+                        <a id="btn-call" href="tel:01316254400" class="flex items-center justify-center gap-2 bg-gradient-to-r from-pink-500 to-orange-500 text-white px-4 py-3 rounded-xl font-semibold shadow-lg shadow-pink-500/30 hover:-translate-y-0.5 hover:shadow-xl transition">
+                            <i class="fa-solid fa-phone-volume"></i>Call Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-white py-12 relative overflow-hidden">
+        <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-indigo-500 via-pink-500 to-amber-400"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8 text-center md:text-left items-center">
+            <div>
+                <p id="footer-name" class="font-bold text-lg gradient-text inline-block">MD. Atikuzzaman</p>
+                <p class="text-slate-400 text-sm mt-1">&copy; <span id="year">2026</span> <span id="footer-copy">MD. Atikuzzaman</span>. All Rights Reserved.</p>
+            </div>
+            <div id="footer-socials" class="flex justify-center flex-wrap gap-4"><a href="https://github.com/atikuzzamanabid512" target="_blank" rel="noopener" class="w-11 h-11 rounded-full grid place-items-center bg-white/5 text-slate-300 hover:bg-white hover:text-slate-900 hover:-translate-y-1 transition text-lg" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.facebook.com/share/1CtMJNQav5/" target="_blank" rel="noopener" class="w-11 h-11 rounded-full grid place-items-center bg-white/5 text-slate-300 hover:bg-white hover:text-slate-900 hover:-translate-y-1 transition text-lg" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                <a href="mailto:atikuzzamanabid512@gmail.com" class="w-11 h-11 rounded-full grid place-items-center bg-white/5 text-slate-300 hover:bg-pink-500 hover:text-white hover:-translate-y-1 transition text-lg" aria-label="Email"><i class="fa-solid fa-envelope"></i></a></div>
+            <div class="flex flex-wrap justify-center md:justify-end gap-4 text-sm text-slate-400">
+                <a href="#home" class="hover:text-white transition">Home</a>
+                <a href="#about" class="hover:text-white transition">About</a>
+                <a href="#skills" class="hover:text-white transition">Skills</a>
+                <a href="#contact" class="hover:text-white transition">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top -->
+    <a href="#home" id="to-top" class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full grid place-items-center text-white bg-gradient-to-br from-indigo-500 to-pink-500 shadow-xl shadow-pink-500/30 opacity-0 translate-y-6 pointer-events-none hover:scale-110 transition duration-300" aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </a>
+
+    <!-- Toast pop-up -->
+    <div id="toast" class="fixed bottom-6 left-1/2 z-[150] flex items-center gap-3 px-5 py-3 rounded-2xl bg-slate-900 text-white shadow-2xl max-w-[90vw]" role="status" aria-live="polite">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i><span></span>
+    </div>
+
+    <!-- Page interactions -->
+    <script>
+    (function () {
+        const $ = (s) => document.querySelector(s);
+        const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+        // Toast
+        const toastEl = $('#toast');
+        let toastTimer;
+        function showToast(msg, ic = 'fa-circle-check', color = 'text-emerald-400') {
+            toastEl.querySelector('span').textContent = msg;
+            toastEl.querySelector('i').className = `fa-solid ${ic} ${color}`;
+            toastEl.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3500);
+        }
+
+        // Copy to clipboard
+        function fallbackCopy(text, done) {
+            const ta = document.createElement('textarea');
+            ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); done(); } catch (e) { showToast(text, 'fa-circle-info', 'text-sky-400'); }
+            ta.remove();
+        }
+        $$('[data-copy]').forEach((btn) => btn.addEventListener('click', () => {
+            const text = btn.dataset.copy, done = () => showToast(btn.dataset.msg || 'Copied!');
+            if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+            else fallbackCopy(text, done);
+        }));
+
+        // Image lightbox
+        function openModal(m) { m.classList.add('open'); m.setAttribute('aria-hidden', 'false'); document.body.classList.add('overflow-hidden'); }
+        function closeModal(m) {
+            m.classList.remove('open'); m.setAttribute('aria-hidden', 'true');
+            if (!document.querySelector('.modal.open')) document.body.classList.remove('overflow-hidden');
+        }
+        const lightbox = $('#lightbox');
+        const lbImg = $('#lightbox-img');
+        const tiles = $$('.gallery-item');
+        const galleryImgs = $$('.gallery-item img');
+        let current = 0;
+        const isLoaded = (img) => img.complete && img.naturalWidth > 0;
+        function showImage() {
+            const img = galleryImgs[current];
+            lbImg.style.opacity = '0';
+            lbImg.onload = () => { lbImg.style.opacity = '1'; };
+            lbImg.alt = img.alt;
+            lbImg.src = img.currentSrc || img.src;
+            if (lbImg.complete && lbImg.naturalWidth > 0) lbImg.style.opacity = '1';
+            $('#lightbox-caption').textContent = tiles[current].dataset.caption || '';
+            $('#lightbox-counter').textContent = `${current + 1} / ${galleryImgs.length}`;
+        }
+        function stepLightbox(dir) {
+            for (let i = 0; i < galleryImgs.length; i++) {
+                current = (current + dir + galleryImgs.length) % galleryImgs.length;
+                if (isLoaded(galleryImgs[current])) break;
+            }
+            showImage();
+        }
+        tiles.forEach((tile) => tile.addEventListener('click', () => {
+            const img = tile.querySelector('img');
+            if (!isLoaded(img)) { showToast('This photo is not available yet', 'fa-image', 'text-amber-400'); return; }
+            current = Number(tile.dataset.index);
+            showImage();
+            openModal(lightbox);
+        }));
+        $('#lb-close').addEventListener('click', () => closeModal(lightbox));
+        $('#lb-prev').addEventListener('click', () => stepLightbox(-1));
+        $('#lb-next').addEventListener('click', () => stepLightbox(1));
+        lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeModal(lightbox); });
+        let touchX = null;
+        lightbox.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+        lightbox.addEventListener('touchend', (e) => {
+            if (touchX === null) return;
+            const dx = e.changedTouches[0].clientX - touchX;
+            if (Math.abs(dx) > 50) stepLightbox(dx < 0 ? 1 : -1);
+            touchX = null;
+        });
+
+        // Mobile menu
+        const menuBtn = $('#menu-btn');
+        const mobileMenu = $('#mobile-menu');
+        function closeMenu() {
+            mobileMenu.classList.remove('open');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            menuBtn.querySelector('i').className = 'fa-solid fa-bars text-lg';
+        }
+        menuBtn.addEventListener('click', () => {
+            const open = mobileMenu.classList.toggle('open');
+            menuBtn.setAttribute('aria-expanded', String(open));
+            menuBtn.querySelector('i').className = open ? 'fa-solid fa-xmark text-lg' : 'fa-solid fa-bars text-lg';
+        });
+        $$('.m-link').forEach((l) => l.addEventListener('click', closeMenu));
+
+        // Keyboard
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (lightbox.classList.contains('open')) closeModal(lightbox);
+                closeMenu();
+            }
+            if (lightbox.classList.contains('open')) {
+                if (e.key === 'ArrowRight') stepLightbox(1);
+                if (e.key === 'ArrowLeft') stepLightbox(-1);
+            }
+        });
+
+        // Typing effect
+        const roles = ["CSE Student at AIUB", "Aspiring Software Engineer", "Web Developer", "Problem Solver"];
+        const typedEl = $('#typed');
+        if (roles.length && typedEl) {
+            let r = 0, ch = 0, del = false;
+            (function typeLoop() {
+                const word = roles[r];
+                typedEl.textContent = word.slice(0, ch);
+                if (!del && ch < word.length) { ch++; setTimeout(typeLoop, 85); }
+                else if (!del) { del = true; setTimeout(typeLoop, 1600); }
+                else if (ch > 0) { ch--; setTimeout(typeLoop, 45); }
+                else { del = false; r = (r + 1) % roles.length; setTimeout(typeLoop, 300); }
+            })();
+        }
+
+        // Scroll reveal
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('show');
+                revealObserver.unobserve(entry.target);
+            });
+        }, { threshold: 0.12 });
+        $$('.reveal').forEach((el) => revealObserver.observe(el));
+
+        // Active nav link
+        const navLinks = $$('.nav-link');
+        const navObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                navLinks.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id));
+            });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        ['home', 'about', 'education', 'skills', 'projects', 'more-info', 'contact'].forEach((id) => { const s = document.getElementById(id); if (s) navObserver.observe(s); });
+
+        // Scroll progress, navbar, back-to-top
+        const progress = $('#progress'), navBar = $('#nav-bar'), toTop = $('#to-top');
+        function onScroll() {
+            const h = document.documentElement;
+            const max = h.scrollHeight - h.clientHeight;
+            progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+            navBar.classList.toggle('shadow-xl', h.scrollTop > 40);
+            const show = h.scrollTop > 500;
+            toTop.classList.toggle('opacity-0', !show);
+            toTop.classList.toggle('translate-y-6', !show);
+            toTop.classList.toggle('pointer-events-none', !show);
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // Theme toggle + cursor glow
+        const themeBtn = $('#theme-btn'), root = document.documentElement, glow = $('#glow');
+        const syncTheme = () => { themeBtn.querySelector('i').className = root.classList.contains('fx') ? 'fa-solid fa-sun' : 'fa-solid fa-moon'; };
+        try { if (localStorage.getItem('fx') === '0') root.classList.remove('fx'); } catch (e) {}
+        syncTheme();
+        themeBtn.addEventListener('click', () => { root.classList.toggle('fx'); syncTheme(); try { localStorage.setItem('fx', root.classList.contains('fx') ? '1' : '0'); } catch (e) {} });
+        window.addEventListener('pointermove', (e) => { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; }, { passive: true });
+
+        setTimeout(() => showToast('Welcome to my world! 👋', 'fa-hand-sparkles', 'text-amber-300'), 900);
+    })();
+    </script>
+
+</body>
+</html>
